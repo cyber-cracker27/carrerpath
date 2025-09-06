@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Recommendation</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 480px;
+            margin: 70px auto;
+            background: rgba(255,255,255,0.18);
+            padding: 38px 44px 44px 44px;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.24);
+        }
+        h1 {
+            color: #fff;
+            font-size: 2.2em;
+            margin-bottom: 18px;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 8px #2575fc88;
+        }
+        label {
+            font-weight: bold;
+            color: #2575fc;
+            font-size: 1.1em;
+            letter-spacing: 0.5px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            margin-bottom: 22px;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            background: rgba(255,255,255,0.7);
+            box-shadow: 0 1px 4px rgba(106,17,203,0.08);
+            transition: box-shadow 0.2s;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            box-shadow: 0 2px 8px #6a11cb44;
+        }
+        input[type="submit"] {
+            background: linear-gradient(90deg, #2575fc 0%, #6a11cb 100%);
+            color: #fff;
+            border: none;
+            padding: 13px 32px;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 8px #2575fc44;
+            transition: background 0.2s, transform 0.2s;
+        }
+        input[type="submit"]:hover {
+            background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+            transform: translateY(-2px) scale(1.04);
+        }
+        .info {
+            font-size: 15px;
+            color: #fff;
+            margin-bottom: 20px;
+            background: rgba(106,17,203,0.08);
+            padding: 12px 16px;
+            border-radius: 8px;
+            box-shadow: 0 1px 4px #6a11cb22;
+        }
+        ::placeholder {
+            color: #2575fc;
+            opacity: 0.7;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 18px 8px 24px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Marvelous Job Recommendation</h1>
+        <div class="info">
+            Enter your skills separated by commas (e.g. <b>Python, Excel, Tableau</b>).<br>
+            <span style="color:#6a11cb;font-weight:bold;">Get instant job suggestions and automation risk!</span>
+        </div>
+        <form method="post">
+            <label for="skills">Your Skills:</label>
+            <input type="text" id="skills" name="skills" placeholder="e.g. Python, Excel, Tableau" required>
+            <input type="submit" value="Find Marvelous Jobs">
+        </form>
+    </div>
+</body>
+</html>

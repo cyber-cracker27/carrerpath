@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Recommendations</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 700px;
+            margin: 70px auto;
+            background: rgba(255,255,255,0.18);
+            padding: 38px 44px 44px 44px;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.24);
+        }
+        h1 {
+            color: #fff;
+            font-size: 2em;
+            margin-bottom: 18px;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 8px #2575fc88;
+        }
+        .skills {
+            font-size: 16px;
+            color: #fff;
+            margin-bottom: 22px;
+            background: rgba(106,17,203,0.08);
+            padding: 10px 16px;
+            border-radius: 8px;
+            box-shadow: 0 1px 4px #6a11cb22;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 22px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px #2575fc22;
+        }
+        th, td {
+            padding: 14px 10px;
+            text-align: left;
+        }
+        th {
+            background: linear-gradient(90deg, #2575fc 0%, #6a11cb 100%);
+            color: #fff;
+            font-size: 1.08em;
+            letter-spacing: 0.5px;
+            border: none;
+        }
+        tr:nth-child(even) {
+            background: #f2f6fa;
+        }
+        tr:hover {
+            background: #eaf2fb;
+        }
+        td {
+            font-size: 1em;
+            color: #2575fc;
+            border: none;
+        }
+        a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            background: linear-gradient(90deg, #2575fc 0%, #6a11cb 100%);
+            padding: 8px 18px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px #2575fc44;
+            transition: background 0.2s, transform 0.2s;
+        }
+        a:hover {
+            background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+            transform: translateY(-2px) scale(1.04);
+            text-decoration: underline;
+        }
+        @media (max-width: 700px) {
+            .container {
+                padding: 18px 8px 24px 8px;
+            }
+            table th, table td {
+                padding: 10px 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌟 Marvelous Job Recommendations</h1>
+        <div class="skills">
+            <b>Your skills:</b> {{ skills|join(', ') }}
+        </div>
+        <table>
+            <tr>
+                <th>Job Title</th>
+                <th>Automation Risk (%)</th>
+                <th>Match (%)</th>
+            </tr>
+            {% for job in jobs %}
+            <tr>
+                <td>{{ job.job_title }}</td>
+                <td>{{ (job.automation_risk * 100)|round(1) }}</td>
+                <td>{{ (job.similarity * 100)|round(1) }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        <a href="/">&#8592; Try Again</a>
+    </div>
+</body>
+</html>
